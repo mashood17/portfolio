@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import photo from '../assets/mashood2.jpeg'
+import photo from '../assets/mshd2.jpg'
 import { useResponsive } from '../hooks/useResponsive'
 import { useTheme } from '../hooks/useTheme'
 import { useState, useEffect } from 'react'

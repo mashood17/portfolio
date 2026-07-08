@@ -1,5 +1,5 @@
 import { HERO_IMAGE_LAYOUT_ID } from '../data/sharedKeys'
-import photo from '../assets/mashood.jpeg';
+import photo from '../assets/mshd.jpeg';
 import { useScroll, useTransform, motion } from 'framer-motion'
 import { useRef } from 'react'
 import { useResponsive } from '../hooks/useResponsive'

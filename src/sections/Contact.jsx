@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion, useAnimationFrame, useMotionValue, useTransform, useScroll, useInView } from 'framer-motion'
 import { HERO_IMAGE_LAYOUT_ID } from '../data/sharedKeys'
-import photo from '../assets/mashood.jpeg'
+import photo from '../assets/mshd.jpeg'
 import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import emailjs from '@emailjs/browser'
 import { useResponsive } from '../hooks/useResponsive'

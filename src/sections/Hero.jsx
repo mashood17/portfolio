@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState, useCallback } from 'react'
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion'
-import photo from '../assets/mashood.jpeg'
+import photo from '../assets/mshd.jpeg'
 import { useTheme } from '../hooks/useTheme'
 import { useResponsive } from '../hooks/useResponsive'
 
