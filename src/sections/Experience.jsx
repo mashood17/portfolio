@@ -49,8 +49,6 @@ export default function Experience() {
   const { isDark } = useTheme()
 
   const mutedText   = 'var(--text-primary)'
-  const bracketColor = 'var(--text-primary)'
-
   return (
     <motion.section
       id="experience"
@@ -86,10 +84,10 @@ export default function Experience() {
         style={{
           position: 'absolute', top: '50%', left: '35%', overflow: 'hidden',
           transform: 'translate(-50%, -50%)',
-          width: '500px', height: '500px', borderRadius: '50%',
+          width: '400px', height: '400px', borderRadius: '50%',
           background: 'radial-gradient(circle, rgba(182,255,59,0.04) 0%, transparent 70%)',
           pointerEvents: 'none', zIndex: 0,
-          opacity: 0.35, filter: 'blur(40px)',
+          opacity: 0.18, filter: 'blur(45px)',
         }}
       />
 
@@ -154,16 +152,37 @@ export default function Experience() {
             Real-world experience building production systems with modern stacks.
           </motion.p>
 
-          {/* Count */}
+          {/* Experience marker */}
           <motion.div
             {...fadeUp(0.2)}
-            style={{ display: 'flex', alignItems: 'baseline', gap: '6px', marginTop: '8px' }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '9px',
+              marginTop: '8px',
+            }}
           >
-            <span style={{ fontSize: '36px', fontWeight: 900, color: 'var(--fg)', letterSpacing: '-0.04em', lineHeight: 1, transition: 'color 0.35s ease' }}>
-              {experiences.length}
-            </span>
-            <span style={{ fontSize: '11px', color: mutedText, textTransform: 'uppercase', letterSpacing: '0.12em', transition: 'color 0.35s ease' }}>
-              {experiences.length === 1 ? 'Position' : 'Positions'}
+            <span
+              aria-hidden="true"
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                background: 'var(--accent)',
+                boxShadow: '0 0 10px rgba(182,255,59,0.35)',
+                flexShrink: 0,
+              }}
+            />
+            <span
+              style={{
+                fontSize: '10px',
+                color: mutedText,
+                textTransform: 'uppercase',
+                letterSpacing: '0.14em',
+                transition: 'color 0.35s ease',
+              }}
+            >
+              Professional Experience
             </span>
           </motion.div>
         </div>
@@ -196,9 +215,6 @@ function ExperienceCard({ exp, index, isDark, isMobile }) {
   const dotColor    = 'var(--accent)'
   const currentColor = isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'
   const bulletColor = 'var(--text-primary)'
-  const chipColor   = 'var(--accent)'
-  const chipBg      = 'var(--tech-bg)'
-  const chipBorder  = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.07)'
   const btnBorder = isDark
   ? 'rgba(255,255,255,0.12)'
   : 'rgba(0,0,0,0.12)'
@@ -220,44 +236,28 @@ const apkBg = 'var(--accent)'
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: index * 0.1 }}
       whileHover={{
-        backgroundImage: `
-          linear-gradient(
-            120deg,
-            transparent 40%,
-            rgba(255,255,255,0.025),
-            transparent 70%
-          )
-        `,
-        x: 2,
-        y: -10,
-        scale: 1.02,
-        rotate: 0.2,
-        borderColor: 'var(--accent)',
+        x: 0,
+        y: -4,
+        scale: 1.006,
+        rotate: 0,
+        borderColor: 'rgba(182,255,59,0.35)',
         boxShadow: isDark
-          ? `
-            0 0 0 1px rgba(182,255,59,0.25),
-            0 30px 80px rgba(0,0,0,0.6),
-            0 0 60px rgba(182,255,59,0.08)
-          `
-          : `
-            0 0 0 1px rgba(182,255,59,0.4),
-            0 30px 80px rgba(0,0,0,0.12),
-            0 0 60px rgba(182,255,59,0.12)
-          `,
+          ? '0 16px 48px rgba(0,0,0,0.48), 0 0 18px rgba(182,255,59,0.035)'
+          : '0 16px 48px rgba(0,0,0,0.10), 0 0 18px rgba(182,255,59,0.05)',
       }}
       style={{
         
         position: 'relative',
         overflow: 'hidden',
         background: cardBg,
-        backdropFilter: isMobile ? 'blur(10px)' : 'blur(28px)',
+        backdropFilter: isMobile ? 'blur(10px)' : 'blur(18px)',
         WebkitBackdropFilter: 'blur(16px)',
         border: `1px solid ${cardBorder}`,
         borderRadius: '20px',
-        padding: isMobile ? '24px 18px' : '36px',
+        padding: isMobile ? '24px 18px' : '32px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '28px',
+        gap: isMobile ? '24px' : '26px',
         boxShadow,
         willChange: 'transform',
         cursor: 'default',
@@ -269,7 +269,7 @@ const apkBg = 'var(--accent)'
       style={{
         position: 'absolute',
         inset: 0,
-        background: `radial-gradient(circle at 80% 20%, var(--accent)15, transparent 60%)`,
+        background: `radial-gradient(circle at 80% 20%, var(--accent)0B, transparent 58%)`,
         opacity: 0.35,
         filter: 'blur(40px)',
         pointerEvents: 'none',
@@ -282,13 +282,13 @@ const apkBg = 'var(--accent)'
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '16px' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {/* Role */}
-          <h3 style={{ fontSize: '17px', fontWeight: 700, color: 'var(--fg)', margin: 0, letterSpacing: '-0.02em', lineHeight: 1.3, transition: 'color 0.35s ease' }}>
+          <h3 style={{ fontSize: '18px', fontWeight: 750, color: 'var(--fg)', margin: 0, letterSpacing: '-0.02em', lineHeight: 1.3, transition: 'color 0.35s ease' }}>
             {exp.role}
           </h3>
 
           {/* Company + period */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <span style={{ fontSize: '13px', color: 'var(--accent)', fontWeight: 600, letterSpacing: '0.01em' }}>
+            <span style={{ fontSize: '12.5px', color: 'var(--accent)', fontWeight: 650, letterSpacing: '0.01em' }}>
               {exp.company}
             </span>
             <span style={{ width: '3px', height: '3px', borderRadius: '50%', background: dotColor, flexShrink: 0, transition: 'background 0.35s ease' }} />
@@ -449,7 +449,7 @@ const apkBg = 'var(--accent)'
                 height: '5px',
                 borderRadius: '50%',
                 background: 'var(--accent)',
-                boxShadow: '0 0 8px var(--accent)',
+                boxShadow: '0 0 5px rgba(182,255,59,0.45)',
               }}
             />
             {point}
@@ -473,6 +473,7 @@ const apkBg = 'var(--accent)'
 
               padding: '5px 12px',
               borderRadius: '999px',
+              transition: 'background 0.2s ease, border-color 0.2s ease, color 0.2s ease',
 
               letterSpacing: '0.06em',
               textTransform: 'uppercase',

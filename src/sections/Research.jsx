@@ -63,7 +63,7 @@ export default function Research() {
             transform: 'translate(-50%, -50%)',
             width: '700px',
             height: '400px',
-            background: 'radial-gradient(ellipse, rgba(182,255,59,0.04) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse, rgba(182,255,59,0.025) 0%, transparent 70%)',
             pointerEvents: 'none',
             zIndex: 0,
           }}
@@ -74,10 +74,10 @@ export default function Research() {
             position: 'relative',
             zIndex: 2,
             width: '100%',
-            maxWidth: '1000px',
+            maxWidth: '1080px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '56px',
+            gap: isMobile ? '40px' : '48px',
           }}
         >
           {/* ── Section heading ── */}
@@ -101,7 +101,7 @@ export default function Research() {
                 alignItems: isMobile ? 'center' : 'flex-end',
                 justifyContent: isMobile ? 'center' : 'space-between',
                 flexDirection: isMobile ? 'column' : 'row',
-                gap: isMobile ? '10px' : '16px', flexWrap: 'wrap', gap: '16px' }}>
+                gap: isMobile ? '10px' : '16px', flexWrap: 'wrap' }}>
               <h2
                 style={{
                   fontSize: isMobile ? '32px' : 'clamp(40px, 5vw, 64px)',
@@ -191,10 +191,10 @@ function PublicationCard({ pub, index, isMobile }) {
       onMouseLeave={handleMouseLeave}
       whileTap={{ scale: 0.985 }}
       whileHover={{
-        y: -6,                      // ✅ ADD
-        scale: 1.01,                // ✅ ADD
-        boxShadow: '0 0 0 1px rgba(182,255,59,0.18), 0 32px 80px rgba(0,0,0,0.55), 0 0 60px rgba(182,255,59,0.06)',
-        borderColor: 'rgba(182,255,59,0.18)',
+        y: -4,
+        scale: 1.006,
+        boxShadow: '0 0 0 1px rgba(182,255,59,0.12), 0 22px 56px rgba(0,0,0,0.42), 0 0 22px rgba(182,255,59,0.035)',
+        borderColor: 'rgba(182,255,59,0.14)',
       }}
       style={{
         rotateX: isMobile ? 0 : rotateX,
@@ -202,15 +202,15 @@ function PublicationCard({ pub, index, isMobile }) {
         transformStyle: 'preserve-3d',
         perspective: '1000px',
         background: 'rgba(255,255,255,0.025)',
-        backdropFilter: isMobile ? 'blur(10px)' : 'blur(28px)',
-        WebkitBackdropFilter: 'blur(20px)',
+        backdropFilter: isMobile ? 'blur(10px)' : 'blur(18px)',
+        WebkitBackdropFilter: 'blur(16px)',
         border: '1px solid rgba(255,255,255,0.07)',
-        borderRadius: '24px',
-        padding: isMobile ? '28px 20px' : '48px 52px',
+        borderRadius: '20px',
+        padding: isMobile ? '26px 20px' : '40px 44px',
         display: 'flex',
         flexDirection: 'column',
-        gap: '32px',
-        boxShadow: '0 8px 40px rgba(0,0,0,0.35)',
+        gap: isMobile ? '26px' : '28px',
+        boxShadow: '0 10px 36px rgba(0,0,0,0.28)',
         willChange: 'transform',
         cursor: 'default',
         position: 'relative',
@@ -226,7 +226,7 @@ function PublicationCard({ pub, index, isMobile }) {
           width: '220px',
           height: '220px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(182,255,59,0.07) 0%, transparent 65%)',
+          background: 'radial-gradient(circle, rgba(182,255,59,0.045) 0%, transparent 65%)',
           pointerEvents: 'none',
         }}
       />
@@ -272,7 +272,7 @@ function PublicationCard({ pub, index, isMobile }) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         <h3
           style={{
-            fontSize: 'clamp(24px, 3.5vw, 40px)',
+            fontSize: 'clamp(24px, 3.2vw, 38px)',
             fontWeight: 800,
             color: 'var(--fg)',
             letterSpacing: '-0.03em',
@@ -317,7 +317,7 @@ function PublicationCard({ pub, index, isMobile }) {
               padding: '6px 14px',
               borderRadius: '10px',
               background: 'var(--card-bg)',
-              border: '1px solid var(--card-bg)',
+              border: '1px solid var(--card-border)',
             }}
           >
             <span
@@ -368,7 +368,7 @@ function PublicationCard({ pub, index, isMobile }) {
           lineHeight: 1.85,
           color: 'var(--text-primary)',
           margin: 0,
-          maxWidth: isMobile ? '100%' : '760px',
+          maxWidth: isMobile ? '100%' : '720px',
         }}
       >
         {pub.description}
@@ -391,14 +391,8 @@ function CTAButton({ href, label }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      onHoverStart={() => { arrowX.set(4); arrowY.set(-4) }}
+      onHoverStart={() => { arrowX.set(3); arrowY.set(-3) }}
       onHoverEnd={() => { arrowX.set(0); arrowY.set(0) }}
-      whileHover={{
-        y: -8,
-        scale: 1.015,
-        boxShadow: '0 0 0 1px rgba(182,255,59,0.22), 0 40px 100px rgba(0,0,0,0.6), 0 0 80px rgba(182,255,59,0.08)',
-        borderColor: 'rgba(182,255,59,0.22)',
-      }}
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -414,10 +408,10 @@ function CTAButton({ href, label }) {
         transition: 'background 0.2s, border-color 0.2s',
       }}
       whileHover={{
-        y: -8,
-        scale: 1.015,
-        boxShadow: '0 0 0 1px rgba(182,255,59,0.22), 0 40px 100px rgba(0,0,0,0.6), 0 0 80px rgba(182,255,59,0.08)',
-        borderColor: 'rgba(182,255,59,0.22)',
+        y: -4,
+        scale: 1.01,
+        boxShadow: '0 0 0 1px rgba(182,255,59,0.14), 0 18px 48px rgba(0,0,0,0.42), 0 0 18px rgba(182,255,59,0.035)',
+        borderColor: 'rgba(182,255,59,0.16)',
       }}
     >
       {/* Arrow circle */}

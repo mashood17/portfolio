@@ -1,23 +1,96 @@
 import { motion } from 'framer-motion'
 import { useResponsive } from '../hooks/useResponsive'
 
-
 const skillGroups = [
   {
-    icon: '💻',
-    title: 'Frontend',
+    number: '01',
+    title: 'Languages',
     skills: [
-      'React.js',
-      'JavaScript',
-      'Framer Motion',
-      'Tailwind CSS',
-      'HTML5',
-      'CSS3',
+      'Python',
+      'JavaScript (ES6+)',
+      'SQL',
     ],
   },
 
   {
-    icon: '📱',
+    number: '02',
+    title: 'Frontend',
+    skills: [
+      'React.js',
+      'TypeScript',
+      'Framer Motion',
+      'Tailwind CSS',
+      'HTML5',
+      'CSS3',
+      'Responsive Design',
+    ],
+  },
+
+  {
+    number: '03',
+    title: 'Backend',
+    skills: [
+      'Node.js',
+      'Express.js',
+      'Flask',
+      'FastAPI',
+      'REST APIs',
+      'WebSockets',
+      'Flask-SocketIO',
+    ],
+  },
+
+  {
+    number: '04',
+    title: 'Data & Security',
+    skills: [
+      'PostgreSQL',
+      'MongoDB',
+      'MySQL',
+      'Supabase',
+      'Firebase Firestore',
+      'JWT Authentication',
+      'Token Rotation',
+      'Refresh Tokens',
+      'Axios Interceptors',
+      'OTP Authentication',
+      'Row-Level Security',
+    ],
+  },
+
+  {
+    number: '05',
+    title: 'AI & LLM',
+    skills: [
+      'OpenRouter',
+      'Cerebras',
+      'LLaMA',
+      'Ollama',
+    ],
+  },
+
+  {
+    number: '06',
+    title: 'Testing & DevOps',
+    skills: [
+      'Pytest',
+      'Locust (Load Testing)',
+      'Debugging & Testing',
+      'Git',
+      'GitHub',
+      'GitHub Copilot',
+      'Gemini',
+      'Postman',
+      'Docker',
+      'Vercel',
+      'Render',
+      'Railway',
+      'Kubernetes',
+    ],
+  },
+
+  {
+    number: '07',
     title: 'Android',
     skills: [
       'Kotlin',
@@ -31,75 +104,17 @@ const skillGroups = [
       'Cloud Firestore',
     ],
   },
-
-  {
-    icon: '⚙️',
-    title: 'Backend',
-    skills: [
-      'Flask',
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'WebSockets',
-      'Flask-SocketIO',
-    ],
-  },
-
-  {
-    icon: '🗄️',
-    title: 'Database',
-    skills: [
-      'PostgreSQL',
-      'MongoDB',
-      'MySQL',
-      'Supabase',
-      'Firebase Firestore',
-    ],
-  },
-
-  {
-    icon: '🔐',
-    title: 'Auth & Security',
-    skills: [
-      'JWT Authentication',
-      'Token Rotation',
-      'Axios Interceptors',
-      'Refresh Tokens',
-      'OTP Authentication',
-    ],
-  },
-
-  {
-    icon: '🧪',
-    title: 'Testing',
-    skills: [
-      'Pytest',
-      'Locust (Load Testing)',
-      'Debugging & Testing',
-    ],
-  },
-
-  {
-    icon: '🛠️',
-    title: 'Tools & Deploy',
-    skills: [
-      'Git',
-      'GitHub',
-      'GitHub Copilot',
-      'Gemini',
-      'Postman',
-      'Docker',
-      'Vercel',
-      'Render',
-    ],
-  },
 ]
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1], delay },
+  transition: {
+    duration: 0.65,
+    ease: [0.22, 1, 0.36, 1],
+    delay,
+  },
 })
 
 function SkillPill({ name, index }) {
@@ -108,7 +123,11 @@ function SkillPill({ name, index }) {
       initial={{ opacity: 0, x: -10 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1], delay: 0.05 * index }}
+      transition={{
+        duration: 0.4,
+        ease: [0.22, 1, 0.36, 1],
+        delay: 0.05 * index,
+      }}
       whileHover={{
         color: 'var(--accent)',
         borderColor: 'rgba(182,255,59,0.35)',
@@ -132,7 +151,6 @@ function SkillPill({ name, index }) {
         willChange: 'transform',
       }}
     >
-      {/* Dot indicator */}
       <span
         style={{
           width: '4px',
@@ -153,7 +171,10 @@ function SkillGroup({ group, groupIndex, isMobile }) {
     <motion.div
       {...fadeUp(0.08 * groupIndex)}
       whileHover={{ y: -4, borderColor: 'rgba(182,255,59,0.18)' }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      transition={{
+        duration: 0.3,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       style={{
         display: 'flex',
         flexDirection: 'column',
@@ -168,50 +189,66 @@ function SkillGroup({ group, groupIndex, isMobile }) {
         cursor: 'default',
       }}
     >
-      {/* ── Header ── */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-        <div style={{
-          width: '32px',
-          height: '32px',
-          borderRadius: '8px',
-          background: 'rgba(182,255,59,0.07)',
-          border: '1px solid rgba(182,255,59,0.12)',
+      {/* Category header */}
+      <div
+        style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '15px',
-          flexShrink: 0,
-        }}>
-          {group.icon}
-        </div>
+          gap: '10px',
+        }}
+      >
+        <span
+          style={{
+            fontSize: '10px',
+            color: 'var(--accent)',
+            fontWeight: 700,
+            letterSpacing: '0.12em',
+            lineHeight: 1,
+            flexShrink: 0,
+          }}
+        >
+          {group.number}
+        </span>
 
-        <span style={{
-          fontSize: '11px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.16em',
-          color: 'var(--accent)',
-          fontWeight: 700,
-        }}>
+        <span
+          style={{
+            fontSize: '11px',
+            textTransform: 'uppercase',
+            letterSpacing: '0.16em',
+            color: 'var(--accent)',
+            fontWeight: 700,
+            whiteSpace: 'nowrap',
+          }}
+        >
           {group.title}
         </span>
 
-        <div style={{
-          flex: 1,
-          height: '1px',
-          background: 'linear-gradient(90deg, rgba(182,255,59,0.1) 0%, transparent 100%)',
-          marginLeft: '4px',
-        }} />
+        <div
+          style={{
+            flex: 1,
+            height: '1px',
+            background:
+              'linear-gradient(90deg, rgba(182,255,59,0.1) 0%, transparent 100%)',
+            marginLeft: '4px',
+          }}
+        />
       </div>
 
-      {/* ── Skills ── */}
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        gap: '8px',
-        justifyContent: isMobile ? 'center' : 'flex-start',
-      }}>
+      {/* Skills */}
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '8px',
+          justifyContent: isMobile ? 'center' : 'flex-start',
+        }}
+      >
         {group.skills.map((skill, i) => (
-          <SkillPill key={`${skill}-${i}`} name={skill} index={i} />
+          <SkillPill
+            key={`${skill}-${i}`}
+            name={skill}
+            index={i}
+          />
         ))}
       </div>
     </motion.div>
@@ -219,7 +256,7 @@ function SkillGroup({ group, groupIndex, isMobile }) {
 }
 
 export default function Skills() {
-      const { isMobile } = useResponsive()
+  const { isMobile } = useResponsive()
 
   return (
     <section
@@ -237,12 +274,12 @@ export default function Skills() {
         overflow: 'hidden',
       }}
     >
-      {/* ── Grain ── */}
+      {/* Grain */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
           backgroundRepeat: 'repeat',
           backgroundSize: '200px 200px',
           opacity: 0.035,
@@ -251,7 +288,7 @@ export default function Skills() {
         }}
       />
 
-      {/* ── Subtle right glow ── */}
+      {/* Subtle right glow */}
       <div
         style={{
           position: 'absolute',
@@ -260,7 +297,8 @@ export default function Skills() {
           width: '360px',
           height: '360px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(182,255,59,0.04) 0%, transparent 70%)',
+          background:
+            'radial-gradient(circle, rgba(182,255,59,0.04) 0%, transparent 70%)',
           pointerEvents: 'none',
           zIndex: 0,
         }}
@@ -278,9 +316,7 @@ export default function Skills() {
           alignItems: 'start',
         }}
       >
-        {/* ══════════════════════════
-            LEFT — Heading block
-        ══════════════════════════ */}
+        {/* LEFT — Heading block */}
         <div
           style={{
             position: isMobile ? 'relative' : 'sticky',
@@ -290,13 +326,8 @@ export default function Skills() {
             gap: '28px',
             alignItems: isMobile ? 'center' : 'flex-start',
             textAlign: isMobile ? 'center' : 'left',
-            
           }}
         >
-          {/* Code label */}
-        
-
-          {/* Main heading */}
           <motion.h2
             {...fadeUp(0.08)}
             style={{
@@ -314,25 +345,24 @@ export default function Skills() {
             <span style={{ color: 'var(--accent)' }}>Stack</span>
           </motion.h2>
 
-          {/* Accent line */}
           <motion.div
             {...fadeUp(0.14)}
             style={{
               width: '48px',
               height: '2px',
-              background: 'linear-gradient(90deg, var(--accent), transparent)',
+              background:
+                'linear-gradient(90deg, var(--accent), transparent)',
               borderRadius: '2px',
             }}
           />
 
-          {/* Subtitle */}
           <motion.p
             {...fadeUp(0.18)}
             style={{
               fontSize: '13px',
               lineHeight: 1.8,
               color: 'var(--text-primary)',
-              maxWidth: isMobile ? '100%' : '260px',
+              maxWidth: isMobile ? '100%' : '300px',
               margin: 0,
               fontWeight: 400,
             }}
@@ -342,16 +372,16 @@ export default function Skills() {
           </motion.p>
         </div>
 
-        {/* ══════════════════════════
-            RIGHT — Skill groups
-        ══════════════════════════ */}
-        <div style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '32px',
-          paddingTop: isMobile ? '0px' : '6px',
-          alignItems: isMobile ? 'center' : 'stretch',
-        }}>
+        {/* RIGHT — Skill groups */}
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '32px',
+            paddingTop: isMobile ? '0px' : '6px',
+            alignItems: isMobile ? 'center' : 'stretch',
+          }}
+        >
           {skillGroups.map((group, i) => (
             <SkillGroup
               key={group.title}

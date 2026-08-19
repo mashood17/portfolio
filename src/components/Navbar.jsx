@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import photo from '../assets/mshd2.jpg'
 import { useResponsive } from '../hooks/useResponsive'
 import { useTheme } from '../hooks/useTheme'
@@ -94,54 +94,60 @@ export default function Navbar() {
 
           </div>
 
-          {/* Status text + dot */}
-          <div style={{
-            display: isMobile ? 'none' : 'flex', alignItems: 'center', gap: '5px' }}>
-            {/* Pulsing green dot */}
-            <div style={{ position: 'relative', width: '7px', height: '7px', flexShrink: 0 }}>
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  borderRadius: '50%',
-                  background: '#4ade80',
-                  animation: 'ping 1.5s cubic-bezier(0,0,0.2,1) infinite',
-                  opacity: 0.6,
-                }}
-              />
-              <span
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  borderRadius: '50%',
-                  background: '#22c55e',
-                }}
-              />
-            </div>
-            <span
+          {/* Status pill — refined into its own bordered capsule instead
+              of loose dot+text sitting in the divider gap */}
+          {!isMobile && (
+            <div
               style={{
-                fontSize: '11.5px',
-                color: 'var(--glass-text)',
-                whiteSpace: 'nowrap',
-                letterSpacing: '0.01em',
-                fontWeight: 400,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '7px',
+                padding: '5px 12px 5px 9px',
+                borderRadius: '9999px',
+                background: isDark
+                  ? 'rgba(74,222,128,0.07)'
+                  : 'rgba(34,197,94,0.06)',
+                border: isDark
+                  ? '1px solid rgba(74,222,128,0.16)'
+                  : '1px solid rgba(34,197,94,0.14)',
               }}
             >
-              {!isMobile && (
+              {/* Pulsing green dot */}
+              <div style={{ position: 'relative', width: '6px', height: '6px', flexShrink: 0 }}>
+                <span
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '50%',
+                    background: '#4ade80',
+                    animation: 'ping 1.8s cubic-bezier(0,0,0.2,1) infinite',
+                    opacity: 0.55,
+                  }}
+                />
+                <span
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: '50%',
+                    background: '#22c55e',
+                    boxShadow: '0 0 6px rgba(34,197,94,0.6)',
+                  }}
+                />
+              </div>
               <span
                 style={{
-                  fontSize: '11.5px',
-                  color: 'var(--glass-text)',
+                  fontSize: '10.5px',
+                  color: isDark ? 'rgba(255,255,255,0.82)' : 'rgba(0,0,0,0.72)',
                   whiteSpace: 'nowrap',
-                  letterSpacing: '0.01em',
-                  fontWeight: 400,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  fontWeight: 600,
                 }}
               >
                 Available for work
               </span>
-            )}
-            </span>
-          </div>
+            </div>
+          )}
         </div>
 
         {/* ── CENTER: Nav Links ── */}
@@ -156,41 +162,76 @@ export default function Navbar() {
             <NavLink key={label} href={href} label={label} isMobile={isMobile} isDark={isDark} />          ))}
         </div>
 
+{isMobile && (
         <div style={{
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
             paddingRight: '6px',
           }}>
+            {/* Modern sliding switch — glassy track with a knob that
+                travels + crossfades icon, instead of a static emoji circle */}
             <motion.button
               onClick={toggleTheme}
-              whileTap={{ scale: 0.92 }}
-              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.96 }}
+              aria-label="Toggle theme"
               style={{
-                width: isMobile ? '40px' : '36px',
-                height: isMobile ? '40px' : '36px',
-                borderRadius: '50%',
+                position: 'relative',
+                width: '56px',
+                height: '30px',
+                borderRadius: '9999px',
+                padding: '3px',
                 display: 'flex',
                 alignItems: 'center',
-                justifyContent: 'center',
-
                 background: isDark
-                  ? 'rgba(255,255,255,0.06)'
-                  : 'rgba(0,0,0,0.05)',
-
-                border: '1px solid rgba(255,255,255,0.12)',
+                  ? 'linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04))'
+                  : 'linear-gradient(135deg, rgba(0,0,0,0.07), rgba(0,0,0,0.03))',
+                border: isDark
+                  ? '1px solid rgba(255,255,255,0.14)'
+                  : '1px solid rgba(0,0,0,0.1)',
+                boxShadow: isDark
+                  ? 'inset 0 1px 3px rgba(0,0,0,0.35)'
+                  : 'inset 0 1px 2px rgba(0,0,0,0.06)',
                 cursor: 'pointer',
-                fontSize: '16px',
-
-                transition: 'all 0.25s ease',
+                flexShrink: 0,
               }}
             >
-              {isDark ? '🌙' : '☀️'}
+              <motion.div
+                animate={{ x: isDark ? 26 : 0 }}
+                transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                style={{
+                  width: '24px',
+                  height: '24px',
+                  borderRadius: '50%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '11px',
+                  background: isDark
+                    ? 'linear-gradient(160deg, #2a2a2a, #141414)'
+                    : 'linear-gradient(160deg, #ffffff, #f0f0f0)',
+                  boxShadow: isDark
+                    ? '0 2px 6px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06)'
+                    : '0 2px 6px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.04)',
+                }}
+              >
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.span
+                    key={isDark ? 'moon' : 'sun'}
+                    initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                    animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                    exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    style={{ display: 'flex' }}
+                  >
+                    {isDark ? '🌙' : '☀️'}
+                  </motion.span>
+                </AnimatePresence>
+              </motion.div>
             </motion.button>
-             
           </div>
-          
-              
+        )}
+
         {/* Resume Button (Secondary Premium CTA) */}
         <motion.a
           href="/Mahammad_Mashood_FullStackDeveloper.pdf"
@@ -230,22 +271,25 @@ export default function Navbar() {
           Resume ↓
         </motion.a>
 
-        {/* Contact Button (Primary CTA) */}
+        {/* Contact Button (Primary CTA) — desktop only. On mobile this
+            same CTA already lives in the fullscreen menu, so showing it
+            here too duplicated it. */}
+          {!isMobile && (
           <motion.a
             href="#contact"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.15 }}
             style={{
-              minHeight: isMobile ? '42px' : '36px',
-              padding: isMobile ? '8px 14px' : '7px 16px',
+              minHeight: '36px',
+              padding: '7px 16px',
               display: 'flex',
               alignItems: 'center',
               background: 'rgba(255,255,255,0.04)',
               color: '#C9A84C',
               border: '1px solid rgba(255,255,255,0.12)',
               fontWeight: 600,
-              fontSize: isMobile ? '11.5px' : '12.5px',
+              fontSize: '12.5px',
               borderRadius: '9999px',
               textDecoration: 'none',
               letterSpacing: '0.01em',
@@ -255,29 +299,106 @@ export default function Navbar() {
           >
             Contact
           </motion.a>
+          )}
           {isMobile && (
             <motion.button
               onClick={() => setMenuOpen(true)}
-              whileTap={{ scale: 0.9 }}
+              whileTap={{ scale: 0.95 }}
+              aria-label="Open menu"
               style={{
-                width: '40px',
-                height: '40px',
+                minHeight: '42px',
+                padding: '8px 16px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'rgba(255,255,255,0.05)',
+                border: '1px solid rgba(255,255,255,0.14)',
+                borderRadius: '9999px',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+                color: isDark ? 'white' : 'black',
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              Menu
+            </motion.button>
+          )}
+        </motion.nav>
+      {!isMobile && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '50%',
+            right: '24px',
+            transform: 'translateY(-50%)',
+            zIndex: 1001,
+          }}
+        >
+          <motion.button
+            onClick={toggleTheme}
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.96 }}
+            aria-label="Toggle theme"
+            style={{
+              position: 'relative',
+              width: '52px',
+              height: '28px',
+              borderRadius: '9999px',
+              padding: '3px',
+              display: 'flex',
+              alignItems: 'center',
+              background: isDark
+                ? 'linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04))'
+                : 'linear-gradient(135deg, rgba(0,0,0,0.07), rgba(0,0,0,0.03))',
+              border: isDark
+                ? '1px solid rgba(255,255,255,0.14)'
+                : '1px solid rgba(0,0,0,0.1)',
+              boxShadow: isDark
+                ? 'inset 0 1px 3px rgba(0,0,0,0.35), 0 6px 20px rgba(0,0,0,0.12)'
+                : 'inset 0 1px 2px rgba(0,0,0,0.06), 0 6px 20px rgba(0,0,0,0.08)',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
+          >
+            <motion.div
+              animate={{ x: isDark ? 24 : 0 }}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+              style={{
+                width: '22px',
+                height: '22px',
                 borderRadius: '50%',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'rgba(255,255,255,0.06)',
-                border: '1px solid rgba(255,255,255,0.12)',
-                fontSize: '18px',
-                color: isDark ? 'white' : 'black',
-                cursor: 'pointer',
-                flexShrink: 0, // ✅ important
+                fontSize: '11px',
+                background: isDark
+                  ? 'linear-gradient(160deg, #2a2a2a, #141414)'
+                  : 'linear-gradient(160deg, #ffffff, #f0f0f0)',
+                boxShadow: isDark
+                  ? '0 2px 6px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06)'
+                  : '0 2px 6px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.04)',
               }}
             >
-              ☰
-            </motion.button>
-          )}
-        </motion.nav>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={isDark ? 'moon' : 'sun'}
+                  initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ display: 'flex' }}
+                >
+                  {isDark ? '🌙' : '☀️'}
+                </motion.span>
+              </AnimatePresence>
+            </motion.div>
+          </motion.button>
+        </div>
+      )}
           {isMobile && menuOpen && (
   <>
     {/* BACKDROP */}
@@ -333,16 +454,6 @@ export default function Navbar() {
       >
         ✕
       </button>
-
-      {/* BRAND (PREMIUM TOUCH) */}
-      <div style={{
-        fontSize: '12px',
-        letterSpacing: '0.25em',
-        color: 'rgba(255,255,255,0.5)',
-        marginBottom: '10px',
-      }}>
-        NAVIGATION
-      </div>
 
       {/* LINKS */}
       {navLinks.map(({ label, href }, i) => (

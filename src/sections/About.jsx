@@ -4,8 +4,6 @@ import { useScroll, useTransform, motion } from 'framer-motion'
 import { useRef } from 'react'
 import { useResponsive } from '../hooks/useResponsive'
 
-
-
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
   whileInView: { opacity: 1, y: 0 },
@@ -77,8 +75,8 @@ export default function About() {
           width: '100%',
           maxWidth: '1200px',
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-          gap: isMobile ? '28px' : '80px',
+          gridTemplateColumns: isMobile ? '1fr' : '1.08fr 0.92fr',
+           gap: isMobile ? '28px' : '24px',
           alignItems: 'center',
         }}
       >
@@ -138,7 +136,7 @@ export default function About() {
           </motion.div>
 
           {/* Bio paragraph */}
-          <motion.p
+                    <motion.p
             {...fadeUp(0.2)}
             onViewportEnter={(e) => {
                 e.target.classList.add('motion-visible')
@@ -147,26 +145,23 @@ export default function About() {
               fontSize: '15px',
               lineHeight: 1.85,
               color: 'var(--text-primary)',
-              maxWidth: isMobile ? '100%' : '460px',
+              maxWidth: isMobile ? '100%' : '530px',
               margin: 0,
               fontWeight: 400,
-              textAlign: isMobile ? 'center' : 'justify',
+              textAlign: isMobile ? 'center' : 'left',
             }}
           >
            I'm a{' '}
           <span className="fixed-highlight">full-stack developer</span>{' '}
-          specializing in React and Flask, with a track record of independently building and shipping real-time web applications from scratch.
+          working across React, Node.js/FastAPI, and Flask, with a track record of independently building and shipping real-time, production-grade applications — including ELATŌ, a live client platform with JWT auth and role-based access across 21 database tables.
 
           <br /><br />
 
-          I'm comfortable owning the full stack — JWT-secured APIs, WebSockets, PostgreSQL, and UI systems down to the component level.
+          I'm comfortable owning the full stack — secure APIs, WebSockets, PostgreSQL/Supabase, and UI systems down to the component level — and I back it with real testing: load-tested APIs and automated test suites before shipping.
 
           <br /><br />
 
-          Built and deployed multiple full-stack applications, published a research paper, and actively work on real-world software projects. 
-            <br />
-
-           
+          Published a research paper, completed an Android development internship, and actively build production software for real clients.
 
           </motion.p>
 
@@ -175,7 +170,17 @@ export default function About() {
             {...fadeUp(0.25)}
             style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
           >
-            <span style={{ fontSize: '14px' }}>📍</span>
+            <span
+              aria-hidden="true"
+              style={{
+                width: '6px',
+                height: '6px',
+                borderRadius: '50%',
+                background: 'var(--accent)',
+                boxShadow: '0 0 10px rgba(182,255,59,0.45)',
+                flexShrink: 0,
+              }}
+            />
             <span
               style={{
                 fontSize: '13px',
@@ -183,33 +188,66 @@ export default function About() {
                 letterSpacing: '0.04em',
               }}
             >
-              Based in Karnataka, India
+              Based in Karnataka, India · Open to relocation
             </span>
           </motion.div>
 
           {/* Stat chips */}
           <motion.div
             {...fadeUp(0.3)}
-            style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '8px', color:"var(--fg-muted", }}
+            style={{
+              display: 'grid',
+              gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : 'auto auto',
+              gap: isMobile ? '8px' : '12px',
+              marginTop: '8px',
+              width: isMobile ? '100%' : 'fit-content',
+              maxWidth: isMobile ? '100%' : 'none',
+            }}
           >
             {[
-              { value: '4+', label: 'Projects Deployed' },
-              { value: 'Full', label: 'Stack Dev' },
-            ].map(({ value, label }) => (
-              <div
-                key={label}
-                style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  color: 'var(--text-primary)',
-                  padding: '14px 20px',
-                  background: 'rgba(115, 115, 115, 0.1)',
-                  border: '1px solid rgba(255,255,255,0.07)',
-                  borderRadius: '14px',
-                  minWidth: '90px',
-                  gap: '2px',
-                }}
-              >
+              { value: '5+', label: 'Projects Deployed' },
+              { value: '1', label: 'Paper Published' },
+            ].map(({ value, label }) => {
+              const targetId = label === 'Projects Deployed' ? 'projects' : 'research'
+
+              return (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => {
+                    document.getElementById(targetId)?.scrollIntoView({
+                      behavior: 'smooth',
+                      block: 'start',
+                    })
+                  }}
+                  aria-label={`View ${label}`}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'flex-start',
+                    color: 'var(--text-primary)',
+                    padding: '14px 20px',
+                    background: 'rgba(115, 115, 115, 0.1)',
+                    border: '1px solid rgba(255,255,255,0.07)',
+                    borderRadius: '14px',
+                    minWidth: '90px',
+                    gap: '2px',
+                    cursor: 'pointer',
+                    font: 'inherit',
+                    textAlign: 'left',
+                    transition: 'transform 0.2s ease, border-color 0.2s ease, background 0.2s ease',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-2px)'
+                    e.currentTarget.style.borderColor = 'rgba(182,255,59,0.28)'
+                    e.currentTarget.style.background = 'rgba(115, 115, 115, 0.14)'
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)'
+                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.07)'
+                    e.currentTarget.style.background = 'rgba(115, 115, 115, 0.1)'
+                  }}
+                >
                 <span
                   style={{
                     fontSize: '22px',
@@ -223,16 +261,18 @@ export default function About() {
                 </span>
                 <span
                   style={{
-                    fontSize: '10px',
+                    fontSize: isMobile ? '8.5px' : '10px',
                     color: 'var(--text-primary)',
                     textTransform: 'uppercase',
-                    letterSpacing: '0.1em',
+                    letterSpacing: isMobile ? '0.045em' : '0.1em',
+                    whiteSpace: 'nowrap',
                   }}
                 >
                   {label}
                 </span>
-              </div>
-            ))}
+                </button>
+              )
+            })}
           </motion.div>
         </div>
 

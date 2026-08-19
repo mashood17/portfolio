@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
 import { useTheme } from '../hooks/useTheme'
 import campusImg from '../assets/campusloop.png'
+import elatoImg from '../assets/elato.png'
 import gitImg from '../assets/gitinsight.png'
 import aiImg from '../assets/aihub.png'
 import raceImg from '../assets/racezone2.png'
@@ -28,6 +29,23 @@ const projects = [
   },
   {
     id: 2,
+    category: 'Full Stack',
+    title: 'ELATŌ',
+    subtitle: 'Premium Café, Stay & Celebration Platform',
+    description:
+      'Full-stack platform for a premium dessert café, boutique stay, and celebration destination — public site, admin CMS, and API sharing one Supabase-backed backend. Custom JWT auth with rotating refresh tokens, role-based access, and an automated media pipeline re-encoding uploads into AVIF/WebP/JPEG across three responsive breakpoints.',
+    tech: ['React', 'TypeScript', 'FastAPI', 'Supabase', 'Tailwind', 'Framer Motion'],
+    accent: '#FFC93B',
+    darkBg: 'linear-gradient(135deg, #1a1200 0%, #0e0e0e 40%, #181000 100%)',
+    lightBg: 'linear-gradient(135deg, #f5edd0 0%, #f5f5f5 40%, #f5ecd8 100%)',
+    pattern: `url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFC93B' fill-opacity='0.07'%3E%3Ccircle cx='24' cy='24' r='4'/%3E%3Ccircle cx='4' cy='4' r='4'/%3E%3Ccircle cx='44' cy='4' r='4'/%3E%3Ccircle cx='4' cy='44' r='4'/%3E%3Ccircle cx='44' cy='44' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+    stats: ['21 Supabase tables', 'Custom JWT auth', 'AVIF/WebP pipeline'],
+    codeLink: 'https://github.com/mashood17/product-1',
+    liveLink: 'https://elatogroups.in',
+    image: elatoImg,
+  },
+  {
+    id: 3,
     category: 'Analytics',
     title: 'GitInsight',
     subtitle: 'GitHub Developer Analytics',
@@ -44,7 +62,7 @@ const projects = [
     image: gitImg,
   },
   {
-    id: 3,
+    id: 4,
     category: 'AI Platform',
     title: 'Student AI Hub',
     subtitle: 'AI Productivity Platform',
@@ -61,7 +79,7 @@ const projects = [
     image: aiImg,
   },
   {
-    id: 4,
+    id: 5,
     category: 'Real-time',
     title: 'RaceZone',
     subtitle: 'RC Racing Display System',
@@ -448,7 +466,7 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
           <div
             style={{
               position: 'absolute', bottom: '-80px', left: '-80px',
-              width: '500px', height: '500px', borderRadius: '50%',
+              width: '440px', height: '440px', borderRadius: '50%',
               background: `radial-gradient(circle, ${project.accent}14 0%, transparent 65%)`,
               zIndex: 2, pointerEvents: 'none',
             }}
@@ -456,7 +474,7 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
           <div
             style={{
               position: 'absolute', top: '-100px', right: '-100px',
-              width: '400px', height: '400px', borderRadius: '50%',
+              width: '360px', height: '360px', borderRadius: '50%',
               background: `radial-gradient(circle, ${project.accent}08 0%, transparent 65%)`,
               zIndex: 2, pointerEvents: 'none',
             }}
@@ -495,7 +513,7 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
                   href={project.codeLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05, borderColor: project.accent, color: project.accent }}
+                  whileHover={{ scale: 1.025, borderColor: project.accent, color: project.accent }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '6px',
@@ -515,7 +533,7 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
                   href={project.liveLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  whileHover={{ scale: 1.05, background: project.accent, color: '#0e0e0e' }}
+                  whileHover={{ scale: 1.025, background: project.accent, color: '#0e0e0e' }}
                   whileTap={{ scale: 0.97 }}
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: '6px',
@@ -535,7 +553,7 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
             </div>
 
             {/* BOTTOM BLOCK */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 380px', gap: '60px', alignItems: 'end' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 420px', gap: '48px', alignItems: 'end' }}>
 
               {/* LEFT: TEXT */}
               <div style={{
@@ -569,7 +587,7 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
 
                 <h2
                   style={{
-                    fontSize: 'clamp(48px, 7vw, 96px)', fontWeight: 900,
+                    fontSize: 'clamp(48px, 6.4vw, 84px)', fontWeight: 900,
                     color: 'var(--accent)', letterSpacing: '-0.04em', lineHeight: 0.88,
                     margin: 0,
                   }}
@@ -644,20 +662,35 @@ function ProjectCard({ project, index, total, scrollYProgress, isDark, isMobile 
               </div>
 
               {/* RIGHT: SCREENSHOT */}
-              <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'flex-start',
+                  alignItems: 'flex-start',
+                  overflow: 'visible',
+                  position: 'relative',
+                  minHeight: '300px',
+                  paddingTop: '4px',
+                }}
+              >
                 <motion.img
                   src={project.image}
                   alt={project.title}
                   initial={{ opacity: 0, scale: 0.92 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   whileHover={{
-                    scale: 1.12,
-                    y: -8,
-                    boxShadow: `0 40px 100px rgba(0,0,0,0.5), 0 0 50px ${project.accent}`,
-                    filter: 'brightness(1.1)',
-                    rotate: 0.8,
+                    scale: 1.52,
+                    x: '-12%',
+                    y: '-8%',
+                    boxShadow: `0 40px 96px rgba(0,0,0,0.54), 0 0 28px ${project.accent}55`,
+                    filter: 'brightness(1.04)',
+                    rotate: 0,
+                    transformOrigin: 'center center',
                   }}
-                  transition={{ duration: 0.4, ease: 'easeOut' }}
+                  transition={{
+                    duration: 0.48,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   style={{
                     width: '100%',
                     height: '240px',
@@ -695,9 +728,29 @@ export default function Projects() {
   return (
     <section
       id="projects"
+      className="projects-section"
       ref={containerRef}
       style={{ position: 'relative', transition: 'background 0.35s ease' }}
     >
+
+      <style>{`
+        .projects-section .premium-hover {
+          transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            color 0.2s ease,
+            box-shadow 0.2s ease,
+            transform 0.2s ease;
+        }
+
+        .projects-section .premium-hover:hover {
+          background: color-mix(in srgb, var(--hover-accent) 5%, var(--tech-bg));
+          border-color: color-mix(in srgb, var(--hover-accent) 22%, var(--tech-border));
+          color: var(--hover-accent);
+          box-shadow: 0 0 7px color-mix(in srgb, var(--hover-accent) 7%, transparent);
+        }
+      `}</style>
+
       {/* Section header */}
       <div
         style={{
